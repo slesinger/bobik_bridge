@@ -55,9 +55,9 @@ int16_t raw_r = 0;
 #define POS_C_x -LEN_SC
 #define POS_C_y 0.0
 #define CASTER_UNITS2RAD M_PI / -8192.0
-#define REAL_WORLD_COEF_A 1.028 // coeficient adjusting for real world measurements.
-#define REAL_WORLD_COEF_B 1.028
-#define REAL_WORLD_COEF_C 1.15
+#define REAL_WORLD_COEF_A 1.03 // real distance per tick, floor sideways runs 2026-12-06 (all wheels equal within 1 %)
+#define REAL_WORLD_COEF_B 1.03
+#define REAL_WORLD_COEF_C 1.03
 #define CASTER_TICKS_PER_REVOLUTION (2 * 120)
 #define CASTER_TICKS2METERS ((0.123 * M_PI) / CASTER_TICKS_PER_REVOLUTION)
 
