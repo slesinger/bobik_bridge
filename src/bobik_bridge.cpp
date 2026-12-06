@@ -13,8 +13,8 @@
 #include "protocol_types.h"
 #include <boost/assign/list_of.hpp>
 
-#include <tf2_geometry_msgs/tf2_geometry_msgs.h>
-#include <tf2/LinearMath/Quaternion.h>
+#include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
+#include <tf2/LinearMath/Quaternion.hpp>
 
 using std::placeholders::_1;
 using namespace boost::assign;

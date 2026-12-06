@@ -19,20 +19,28 @@ find_package(tf2 REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
 
+# protocol_types.h is owned by bobik_arduino (sibling repository, single source of truth).
+# REALPATH: the package may be reached through a workspace symlink (ros_ws/src/bobik_bridge).
+get_filename_component(_bridge_dir "${CMAKE_CURRENT_SOURCE_DIR}" REALPATH)
+set(BOBIK_PROTOCOL_DIR "${_bridge_dir}/../bobik_arduino/lib/protocol"
+  CACHE PATH "Directory with protocol_types.h from bobik_arduino")
+if(NOT EXISTS "${BOBIK_PROTOCOL_DIR}/protocol_types.h")
+  message(FATAL_ERROR "protocol_types.h not found in ${BOBIK_PROTOCOL_DIR}; set BOBIK_PROTOCOL_DIR")
+endif()
+
 add_executable(bobik_bridge src/bobik_bridge.cpp)
+target_include_directories(bobik_bridge PRIVATE "${BOBIK_PROTOCOL_DIR}")
 
-# target_include_directories(bobik_bridge PUBLIC /usr/local/include)
-target_link_libraries(bobik_bridge /usr/local/lib/libzmq.so)
-
-ament_target_dependencies(
-  bobik_bridge
-  rclcpp
-  std_msgs
-  geometry_msgs
-  nav_msgs
-  tf2
-  tf2_geometry_msgs
-  sensor_msgs
+# libzmq must be built with the draft API (RADIO/DISH); it lives in /usr/local.
+target_link_libraries(bobik_bridge
+  /usr/local/lib/libzmq.so
+  rclcpp::rclcpp
+  ${std_msgs_TARGETS}
+  ${geometry_msgs_TARGETS}
+  ${nav_msgs_TARGETS}
+  ${sensor_msgs_TARGETS}
+  tf2::tf2
+  tf2_geometry_msgs::tf2_geometry_msgs
 )
 
 install(TARGETS
