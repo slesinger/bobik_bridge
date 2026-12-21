@@ -354,8 +354,10 @@ nav_msgs::msg::Odometry BobikBridge::calculate_odom(std::vector<int16_t> *data) 
     float base_twist_rotation = -atan2(base_forward_y, base_forward_x); // assumption: base cannot rotate more than 90 degrees with one frame
 
     // persist odom data for next frame
-    odom_pose_x += base_center_x;
-    odom_pose_y += base_center_y;
+    // base_center_* is the step in the robot frame: rotate it into the odom frame
+    float heading = odom_pose_gamma + base_twist_rotation / 2.0;
+    odom_pose_x += cos(heading) * base_center_x - sin(heading) * base_center_y;
+    odom_pose_y += sin(heading) * base_center_x + cos(heading) * base_center_y;
     odom_pose_gamma += base_twist_rotation;
 
     geometry_msgs::msg::Pose odom_pose;
