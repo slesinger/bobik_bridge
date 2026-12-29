@@ -196,7 +196,7 @@ void BobikBridge::zmq_read_thread_func(const std::shared_future<void> &local_fut
                 msg_scan->header.frame_id = "lidar_link";
                 msg_scan->header.stamp = rclcpp::Clock().now();
                 msg_scan->angle_min = 0.0;
-                msg_scan->angle_max = 2.0 * M_PI;
+                msg_scan->angle_max = 359.0 * (2.0 * M_PI / 360.0); // last of the 360 beams (slam_toolbox checks the count)
                 msg_scan->angle_increment = (2.0 * M_PI / 360.0);
                 msg_scan->range_min = 0.06;
                 msg_scan->range_max = 5.0;
