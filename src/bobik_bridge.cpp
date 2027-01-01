@@ -71,6 +71,9 @@ BobikBridge::BobikBridge() : rclcpp::Node("bobik_bridge")
     pub_odom = this->create_publisher<nav_msgs::msg::Odometry>("odom", 10);
     pub_scan = this->create_publisher<sensor_msgs::msg::LaserScan>("scan", 10);
     pub_imu = this->create_publisher<sensor_msgs::msg::Imu>("imu", 10);
+    // A scan arrives ~0.27 s after it was measured, relative to odometry (turn in bag map-g12-try2,
+    // 2027-01-01); stamping it at the receive time doubled walls in the SLAM map.
+    scan_time_offset = this->declare_parameter("scan_time_offset", -0.27);
     // pub_mag = this->create_publisher<sensor_msgs::msg::MagneticField>("magnetic_field", 10);
     fl_caster_wheel_joint = 0;
     fr_caster_wheel_joint = 0;
@@ -194,7 +197,7 @@ void BobikBridge::zmq_read_thread_func(const std::shared_future<void> &local_fut
                 LaserScan_t *lidar_ranges = (LaserScan_t *)data_buffer;
                 sensor_msgs::msg::LaserScan::SharedPtr msg_scan = std::make_shared<sensor_msgs::msg::LaserScan>();
                 msg_scan->header.frame_id = "lidar_link";
-                msg_scan->header.stamp = rclcpp::Clock().now();
+                msg_scan->header.stamp = rclcpp::Clock().now() + rclcpp::Duration::from_seconds(scan_time_offset);
                 msg_scan->angle_min = 0.0;
                 msg_scan->angle_max = 359.0 * (2.0 * M_PI / 360.0); // last of the 360 beams (slam_toolbox checks the count)
                 msg_scan->angle_increment = (2.0 * M_PI / 360.0);

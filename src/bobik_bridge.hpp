@@ -29,6 +29,7 @@ private:
     rclcpp::Publisher<sensor_msgs::msg::JointState>::SharedPtr pub_joint_states;
     rclcpp::Publisher<nav_msgs::msg::Odometry>::SharedPtr pub_odom;
     rclcpp::Publisher<sensor_msgs::msg::LaserScan>::SharedPtr pub_scan;
+    double scan_time_offset; // s added to the receive time of a scan (negative = measured earlier)
     rclcpp::Publisher<sensor_msgs::msg::Imu>::SharedPtr pub_imu;
     rclcpp::Publisher<sensor_msgs::msg::MagneticField>::SharedPtr pub_mag;
 
